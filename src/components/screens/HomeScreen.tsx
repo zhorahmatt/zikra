@@ -252,12 +252,19 @@ export default function HomeScreen() {
           <figcaption className="eyebrow mt-3">{verse.source}</figcaption>
         </figure>
 
-        <p className="pb-2 pt-1 text-center text-[0.8125rem] text-ink-3">
-          Dzkrr — dekat dengan Allah, di mana saja.{" "}
-          <Link href="/credits" className="font-bold text-brand underline-offset-4 hover:underline">
-            Tentang
-          </Link>
-        </p>
+        <section aria-labelledby="about-title" className="px-2 pb-2 pt-2 text-center">
+          <h2 id="about-title" className="eyebrow">
+            Tentang Dzkrr
+          </h2>
+          <p className="mt-2 text-[0.8125rem] leading-relaxed text-ink-3">
+            Dzkrr adalah aplikasi web gratis untuk membaca dzikir pagi, dzikir petang, dzikir setelah shalat, dan
+            doa harian, lengkap dengan teks Arab, latin, dan terjemahan Indonesia. Tanpa akun: progresmu tersimpan
+            di perangkat ini saja.{" "}
+            <Link href="/credits" className="font-bold text-brand underline-offset-4 hover:underline">
+              Pembuat &amp; sumber bacaan
+            </Link>
+          </p>
+        </section>
       </div>
     </main>
   );

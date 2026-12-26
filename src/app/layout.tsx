@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Amiri, Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
 import { ThemeProvider } from "@/lib/theme";
+import { CREATOR, SITE_DESCRIPTION, SITE_LOCALE, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import MotionProvider from "@/components/motion/MotionProvider";
 import TabBar from "@/components/ui/TabBar";
 import BadgeToastHost from "@/components/ui/BadgeToast";
@@ -31,9 +32,12 @@ const amiri = Amiri({
 });
 
 export const metadata: Metadata = {
-  title: "Dzkrr — Dzikir & Doa Harian",
-  description:
-    "Mudah baca dzikir dan doa dimana saja. Jadikan mengingat Allah bagian dari keseharianmu.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_TITLE, template: `%s — ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: CREATOR.name, url: CREATOR.url }],
+  creator: CREATOR.name,
   manifest: "/manifest.json",
   icons: {
     icon: "/flower.svg",
@@ -41,12 +45,26 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Dzkrr",
+    title: SITE_NAME,
   },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
+  // Fallbacks only: each page restates its own canonical URL and share card
+  // through pageMetadata() in lib/site.
   openGraph: {
-    title: "Dzkrr — Dzikir & Doa Harian",
-    description: "Mudah baca dzikir dan doa dimana saja.",
     type: "website",
+    siteName: SITE_NAME,
+    locale: SITE_LOCALE,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
 };
 

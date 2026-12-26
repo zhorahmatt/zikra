@@ -243,7 +243,8 @@ export default function ReadingScreen({ slug, items }: { slug: string; items: Dz
               {cat.arabic}
             </p>
             <p className="mt-1 text-[0.8125rem] leading-relaxed text-ink-3">
-              {cat.blurb} {cat.kind === "routine" ? "Tandanya kembali kosong setiap hari." : "Progresmu tersimpan sampai kamu mengulanginya."}
+              {cat.name} berisi {items.length} {cat.unit} dengan teks Arab, latin, dan terjemahan Indonesia. {cat.blurb}{" "}
+              {cat.kind === "routine" ? "Tandanya kembali kosong setiap hari." : "Progresmu tersimpan sampai kamu mengulanginya."}
             </p>
           </div>
         ) : null}
