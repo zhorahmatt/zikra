@@ -22,6 +22,10 @@ export const CATEGORIES = [
     arabic: "أذكار الصباح",
     count: (morningData as DzikrItem[]).length,
     timeHint: "morning" as const,
+    kind: "routine" as const,
+    icon: "sunrise" as const,
+    unit: "dzikir",
+    blurb: "Dibaca setelah Subuh hingga menjelang siang.",
   },
   {
     slug: "evening-dhikr",
@@ -29,6 +33,10 @@ export const CATEGORIES = [
     arabic: "أذكار المساء",
     count: (eveningData as DzikrItem[]).length,
     timeHint: "evening" as const,
+    kind: "routine" as const,
+    icon: "sunset" as const,
+    unit: "dzikir",
+    blurb: "Dibaca setelah Ashar hingga malam.",
   },
   {
     slug: "daily-dua",
@@ -36,6 +44,10 @@ export const CATEGORIES = [
     arabic: "الأدعية اليومية",
     count: (dailyDuaData as DzikrItem[]).length,
     timeHint: null,
+    kind: "collection" as const,
+    icon: "dua" as const,
+    unit: "doa",
+    blurb: "Doa untuk aktivitas sehari-hari.",
   },
   {
     slug: "selected-dua",
@@ -43,6 +55,10 @@ export const CATEGORIES = [
     arabic: "أدعية مختارة",
     count: (selectedDuaData as DzikrItem[]).length,
     timeHint: null,
+    kind: "collection" as const,
+    icon: "stars" as const,
+    unit: "doa",
+    blurb: "Doa-doa pilihan dari Al-Qur'an dan hadits.",
   },
   {
     slug: "dhikr-after-salah",
@@ -50,10 +66,19 @@ export const CATEGORIES = [
     arabic: "أذكار بعد الصلاة",
     count: (dhikrAfterSalahData as DzikrItem[]).length,
     timeHint: null,
+    kind: "routine" as const,
+    icon: "salah" as const,
+    unit: "dzikir",
+    blurb: "Dibaca setiap selesai shalat fardhu.",
   },
 ] as const;
 
-export type CategorySlug = (typeof CATEGORIES)[number]["slug"];
+export type Category = (typeof CATEGORIES)[number];
+export type CategorySlug = Category["slug"];
+
+export function getCategory(slug: string): Category | undefined {
+  return CATEGORIES.find((c) => c.slug === slug);
+}
 
 const DATA_MAP: Record<CategorySlug, DzikrItem[]> = {
   "morning-dhikr":    morningData as DzikrItem[],
@@ -66,13 +91,6 @@ const DATA_MAP: Record<CategorySlug, DzikrItem[]> = {
 /** Returns the item list for a category slug, or null if unknown. */
 export function getItemsBySlug(slug: string): DzikrItem[] | null {
   return DATA_MAP[slug as CategorySlug] ?? null;
-}
-
-// ── Legacy helpers (kept for any remaining call sites) ──────────────────
-export function getMorningDzikr(): DzikrItem[] { return morningData as DzikrItem[]; }
-export function getEveningDzikr(): DzikrItem[] { return eveningData as DzikrItem[]; }
-export function getDzikrByType(type: "morning" | "evening"): DzikrItem[] {
-  return type === "morning" ? getMorningDzikr() : getEveningDzikr();
 }
 
 /** Parses the repeat count from a notes string (e.g. "Dibaca 3x" → 3). */

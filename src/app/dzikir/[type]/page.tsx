@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
-import { getItemsBySlug, CATEGORIES } from "@/lib/dzikr";
-import ReadingScreen from "@/components/ReadingScreen";
 import type { Metadata } from "next";
+import { CATEGORIES, getItemsBySlug } from "@/lib/dzikr";
+import ReadingScreen from "@/components/screens/ReadingScreen";
 
 type PageProps = {
   params: Promise<{ type: string }>;
@@ -25,5 +25,5 @@ export default async function DzikrPage({ params }: PageProps) {
   const { type } = await params;
   const items = getItemsBySlug(type);
   if (!items) notFound();
-  return <ReadingScreen type={type} items={items} />;
+  return <ReadingScreen slug={type} items={items} />;
 }

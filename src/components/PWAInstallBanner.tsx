@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
+import BottomSheet from "@/components/ui/BottomSheet";
+import Icon from "@/components/ui/Icon";
 
 type Platform = "android" | "ios" | "other";
 
@@ -35,9 +38,10 @@ function wasDismissedRecently(): boolean {
 
 export default function PWAInstallBanner() {
   const [show, setShow] = useState(false);
-  const [platform, setPlatform] = useState<Platform>("other");
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [installing, setInstalling] = useState(false);
+  // Only read on the client, once there is something to show.
+  const platform: Platform = show ? getPlatform() : "other";
 
   useEffect(() => {
     // Already installed as PWA — skip
@@ -46,7 +50,6 @@ export default function PWAInstallBanner() {
     if (wasDismissedRecently()) return;
 
     const plat = getPlatform();
-    setPlatform(plat);
 
     if (plat === "android") {
       const handler = (e: Event) => {
@@ -59,8 +62,8 @@ export default function PWAInstallBanner() {
     }
 
     if (plat === "ios") {
-      // iOS Safari: show manual instructions after short delay
-      const timer = setTimeout(() => setShow(true), 1500);
+      // iOS Safari: show manual instructions after a short delay
+      const timer = setTimeout(() => setShow(true), 4000);
       return () => clearTimeout(timer);
     }
   }, []);
@@ -84,192 +87,37 @@ export default function PWAInstallBanner() {
     setDeferredPrompt(null);
   }
 
-  if (!show) return null;
-
   return (
-    <>
-      {/* Backdrop */}
-      <div
-        onClick={dismiss}
-        style={{
-          position: "fixed",
-          inset: 0,
-          zIndex: 998,
-          backgroundColor: "rgba(0,0,0,0.25)",
-        }}
-      />
-
-      {/* Bottom sheet */}
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label="Tambahkan ke layar utama"
-        style={{
-          position: "fixed",
-          bottom: 0,
-          left: 0,
-          right: 0,
-          zIndex: 999,
-          backgroundColor: "var(--bg-card)",
-          borderRadius: "20px 20px 0 0",
-          padding: "28px 24px 36px",
-          boxShadow: "0 -8px 40px rgba(0,0,0,0.15)",
-          animation: "slideUp 0.28s cubic-bezier(0.34,1.1,0.64,1) both",
-        }}
-      >
-        {/* Handle bar */}
-        <div
-          style={{
-            width: 36,
-            height: 4,
-            borderRadius: 99,
-            backgroundColor: "var(--border-color)",
-            margin: "0 auto 24px",
-          }}
-        />
-
-        {/* Icon + heading */}
-        <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12 }}>
-          {/* App icon */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/flower.svg"
-            alt="Dzkrr"
-            width={44}
-            height={44}
-            style={{ borderRadius: 10, flexShrink: 0 }}
-          />
-          <div>
-            <p
-              style={{
-                fontFamily: "Newsreader",
-                fontSize: "1.25rem",
-                fontWeight: 600,
-                color: "var(--text-primary)",
-                lineHeight: 1.2,
-              }}
-            >
-              Pasang Dzkrr
-            </p>
-            <p
-              style={{
-                fontFamily: "Manrope",
-                fontSize: "0.75rem",
-                color: "var(--text-muted)",
-              }}
-            >
-              Tambahkan ke layar utama
-            </p>
-          </div>
-        </div>
-
-        <p
-          style={{
-            fontFamily: "Manrope",
-            fontSize: "0.875rem",
-            color: "var(--text-secondary)",
-            lineHeight: 1.6,
-            marginBottom: 20,
-          }}
-        >
+    <BottomSheet open={show} onClose={dismiss} title="Pasang Dzkrr">
+      <div className="flex items-center gap-3">
+        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand">
+          <Image src="/flower.svg" alt="" width={28} height={28} className="brightness-0 invert dark:invert-0" />
+        </span>
+        <p className="text-[0.9375rem] leading-relaxed text-ink-2">
           {platform === "ios"
-            ? <>Buka dengan Safari, ketuk ikon Bagikan di bawah, lalu pilih &ldquo;Tambahkan ke Layar Utama&rdquo;.</>
+            ? "Buka dengan Safari, ketuk ikon Bagikan di bawah, lalu pilih “Tambahkan ke Layar Utama”."
             : "Simpan Dzkrr di layar utama untuk akses cepat kapan saja — tanpa buka browser."}
         </p>
-
-        {/* iOS: visual step hint */}
-        {platform === "ios" && (
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 10,
-              backgroundColor: "var(--primary-green-surface)",
-              borderRadius: 10,
-              padding: "10px 14px",
-              marginBottom: 20,
-            }}
-          >
-            {/* Share icon */}
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="var(--primary-green)"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              style={{ flexShrink: 0 }}
-            >
-              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
-              <polyline points="16 6 12 2 8 6" />
-              <line x1="12" y1="2" x2="12" y2="15" />
-            </svg>
-            <p
-              style={{
-                fontFamily: "Manrope",
-                fontSize: "0.8rem",
-                color: "var(--primary-green)",
-                fontWeight: 600,
-              }}
-            >
-              Ketuk ikon Bagikan → &quot;Tambahkan ke Layar Utama&quot;
-            </p>
-          </div>
-        )}
-
-        {/* CTA buttons */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-          {platform === "android" && (
-            <button
-              onClick={handleInstall}
-              disabled={installing}
-              style={{
-                width: "100%",
-                padding: "13px",
-                borderRadius: 12,
-                border: "none",
-                backgroundColor: "var(--primary-green)",
-                color: "#fff",
-                fontFamily: "Manrope",
-                fontWeight: 700,
-                fontSize: "0.9rem",
-                cursor: installing ? "wait" : "pointer",
-                opacity: installing ? 0.7 : 1,
-                transition: "opacity 0.15s",
-              }}
-            >
-              {installing ? "Memasang…" : "Pasang Sekarang"}
-            </button>
-          )}
-
-          <button
-            onClick={dismiss}
-            style={{
-              width: "100%",
-              padding: "12px",
-              borderRadius: 12,
-              border: "1px solid var(--border-color)",
-              backgroundColor: "transparent",
-              color: "var(--text-muted)",
-              fontFamily: "Manrope",
-              fontWeight: 600,
-              fontSize: "0.875rem",
-              cursor: "pointer",
-            }}
-          >
-            {platform === "ios" ? "Sudah mengerti" : "Nanti saja"}
-          </button>
-        </div>
       </div>
 
-      <style>{`
-        @keyframes slideUp {
-          from { transform: translateY(100%); opacity: 0; }
-          to   { transform: translateY(0);    opacity: 1; }
-        }
-      `}</style>
-    </>
+      {platform === "ios" ? (
+        <p className="mt-4 flex items-center gap-2.5 rounded-2xl bg-brand-soft px-4 py-3 text-[0.8125rem] font-bold text-brand">
+          <Icon name="share" size={20} />
+          Ketuk ikon Bagikan → “Tambahkan ke Layar Utama”
+        </p>
+      ) : null}
+
+      <div className="mt-6 flex flex-col gap-2.5">
+        {platform === "android" ? (
+          <button type="button" onClick={handleInstall} disabled={installing} className="btn btn-primary w-full disabled:opacity-70">
+            <Icon name="download" size={20} />
+            {installing ? "Memasang…" : "Pasang sekarang"}
+          </button>
+        ) : null}
+        <button type="button" onClick={dismiss} className="btn btn-ghost w-full">
+          {platform === "ios" ? "Sudah mengerti" : "Nanti saja"}
+        </button>
+      </div>
+    </BottomSheet>
   );
 }
