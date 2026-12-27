@@ -2,7 +2,7 @@ import { ICON_DATA, type IconName } from "@/components/ui/icon-data";
 
 export type { IconName };
 
-/** Solar icons (Iconify), bundled so they work offline. Decorative by default. */
+/** Phosphor icons (Iconify), bundled so they work offline. Decorative by default. */
 export default function Icon({
   name,
   size = 24,
@@ -19,7 +19,8 @@ export default function Icon({
     <svg
       width={size}
       height={size}
-      viewBox="0 0 24 24"
+      viewBox="0 0 256 256"
+      fill="currentColor"
       className={className}
       role={label ? "img" : undefined}
       aria-label={label}

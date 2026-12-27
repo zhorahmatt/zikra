@@ -90,8 +90,8 @@ export default function PWAInstallBanner() {
   return (
     <BottomSheet open={show} onClose={dismiss} title="Pasang Dzkrr">
       <div className="flex items-center gap-3">
-        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand">
-          <Image src="/flower.svg" alt="" width={28} height={28} className="brightness-0 invert dark:invert-0" />
+        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-[30%] bg-[#1e1666]">
+          <Image src="/flower.svg" alt="" width={28} height={28} className="brightness-0 invert" />
         </span>
         <p className="text-[0.9375rem] leading-relaxed text-ink-2">
           {platform === "ios"
@@ -101,7 +101,7 @@ export default function PWAInstallBanner() {
       </div>
 
       {platform === "ios" ? (
-        <p className="mt-4 flex items-center gap-2.5 rounded-2xl bg-brand-soft px-4 py-3 text-[0.8125rem] font-bold text-brand">
+        <p className="mt-4 flex items-center gap-2.5 rounded-2xl bg-brand-soft px-4 py-3 text-[0.875rem] font-semibold text-brand">
           <Icon name="share" size={20} />
           Ketuk ikon Bagikan → “Tambahkan ke Layar Utama”
         </p>

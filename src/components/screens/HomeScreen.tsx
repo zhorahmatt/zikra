@@ -75,7 +75,7 @@ export default function HomeScreen() {
         <div className="flex items-center justify-between gap-3 px-5 pt-[calc(0.875rem+env(safe-area-inset-top,0px))]">
           <div className="flex items-center gap-2.5">
             <Image src="/flower.svg" alt="" width={30} height={30} className="brightness-0 invert" />
-            <span className="font-display text-[1.375rem] font-semibold leading-none">Dzkrr</span>
+            <span className="font-display text-[1.375rem] leading-none">Dzkrr</span>
           </div>
           <div className="flex items-center gap-2">
             <Link
@@ -83,7 +83,7 @@ export default function HomeScreen() {
               className="icon-btn icon-btn-glass w-auto gap-1.5 px-3.5 text-sm font-bold"
               aria-label={streak > 0 ? `${streak} hari berturut-turut. Lihat perjalanan` : "Lihat perjalanan"}
             >
-              <Icon name="fire" size={20} className={streak > 0 ? "text-[#ffb469]" : "opacity-70"} />
+              <Icon name="fire" size={20} className={streak > 0 ? "text-[#ffc857]" : "opacity-70"} />
               <span className="tabular">{streak}</span>
             </Link>
             <ThemeToggle glass />
@@ -95,11 +95,11 @@ export default function HomeScreen() {
         </div>
 
         <div className="px-6 pb-[5.25rem] pt-3">
-          <p className="text-[0.8125rem] font-semibold text-white/80" data-reveal="fade" data-reveal-delay="0.25">
+          <p className="text-[0.875rem] font-medium text-white/85" data-reveal="fade" data-reveal-delay="0.25">
             {now ? (
               <>
                 {formatGregorian(now)}
-                {formatHijri(now) ? <span className="text-white/60"> · {formatHijri(now)}</span> : null}
+                {formatHijri(now) ? <span className="text-white/70"> · {formatHijri(now)}</span> : null}
               </>
             ) : (
               <span aria-hidden="true">&nbsp;</span>
@@ -109,9 +109,9 @@ export default function HomeScreen() {
             as="h1"
             text="Assalamu’alaikum"
             delay={0.3}
-            className="font-display mt-1 block text-[clamp(1.875rem,9.6vw,2.75rem)] font-medium leading-[1.1]"
+            className="font-display mt-1 block text-[clamp(1.75rem,8.6vw,2.5rem)] leading-[1.1]"
           />
-          <p className="mt-2 max-w-[19rem] text-[0.9375rem] leading-relaxed text-white/85" data-reveal="fade-up" data-reveal-delay="0.5">
+          <p className="mt-2 max-w-[19rem] text-base leading-snug text-white/90" data-reveal="fade-up" data-reveal-delay="0.5">
             {phase ? PHASE_COPY[phase] : "Jadikan mengingat Allah bagian dari keseharianmu."}
           </p>
         </div>
@@ -119,35 +119,41 @@ export default function HomeScreen() {
 
       <div className="relative z-10 -mt-14 flex flex-col gap-4 px-4">
         {/* ── Now: the session that matches the time of day ─────────────── */}
-        <section className="card p-5" data-reveal="fade-up" data-reveal-delay="0.6" aria-labelledby="now-title">
-          <div className="flex items-start gap-4">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand">
-              <Icon name={featured.icon} size={28} />
+        <section
+          className="card p-5"
+          data-accent={featured.accent}
+          data-reveal="fade-up"
+          data-reveal-delay="0.6"
+          aria-labelledby="now-title"
+        >
+          <div className="flex items-center gap-4">
+            <span className="emblem h-14 w-14">
+              <Icon name={featured.icon} size={30} />
             </span>
             <div className="min-w-0 flex-1">
-              <span className={`chip ${phase ? "chip-ember" : "chip-muted"}`}>
+              <p className="text-[0.8125rem] font-bold text-brand">
                 {featuredComplete ? "Selesai hari ini" : phase ? "Sekarang" : "Hari ini"}
-              </span>
-              <h2 id="now-title" className="font-display mt-1.5 text-[1.625rem] font-semibold leading-tight text-ink">
+              </p>
+              <h2 id="now-title" className="font-display text-[1.625rem] leading-tight text-ink">
                 {featured.name}
               </h2>
-              <p className="mt-0.5 text-[0.8125rem] leading-snug text-ink-3">{featured.blurb}</p>
             </div>
-            <ProgressRing value={featuredDone / featured.count} size={60} stroke={5}>
+            <ProgressRing value={featuredDone / featured.count} size={60} stroke={6}>
               {featuredComplete ? (
-                <Icon name="check" size={26} className="text-brand-2" />
+                <Icon name="check" size={28} className="text-brand" />
               ) : (
-                <span className="tabular text-[0.8125rem] font-bold text-ink-2">
+                <span className="tabular text-[0.875rem] font-bold text-ink">
                   {featuredDone}
-                  <span className="text-ink-3">/{featured.count}</span>
+                  <span className="font-medium text-ink-3">/{featured.count}</span>
                 </span>
               )}
             </ProgressRing>
           </div>
+          <p className="mt-3 text-[0.9375rem] leading-snug text-ink-2">{featured.blurb}</p>
 
           <Link
             href={`/dzikir/${featured.slug}`}
-            className={`btn mt-5 w-full ${featuredComplete ? "btn-ghost" : "btn-primary"}`}
+            className={`btn mt-4 w-full ${featuredComplete ? "btn-ghost" : "btn-primary"}`}
           >
             {featuredComplete
               ? "Baca lagi"
@@ -161,11 +167,11 @@ export default function HomeScreen() {
         {/* ── This week + streak ─────────────────────────────────────────── */}
         <section className="card p-5" data-reveal="fade-up" aria-labelledby="week-title">
           <div className="flex items-center justify-between gap-3">
-            <h2 id="week-title" className="eyebrow">
+            <h2 id="week-title" className="section-title">
               Pekan ini
             </h2>
             <Link href="/perjalanan" className="chip chip-ember">
-              <Icon name="fire" size={15} />
+              <Icon name="fire" size={16} />
               {streak > 0 ? `${streak} hari berturut-turut` : "Mulai hari ini"}
             </Link>
           </div>
@@ -178,12 +184,12 @@ export default function HomeScreen() {
               const future = !!key && key > today;
               return (
                 <li key={i} className="flex flex-col items-center gap-2">
-                  <span className={`text-[0.6875rem] font-bold ${isToday ? "text-ink" : "text-ink-3"}`} aria-hidden="true">
+                  <span className={`text-xs ${isToday ? "font-bold text-ink" : "font-medium text-ink-3"}`} aria-hidden="true">
                     {letter}
                   </span>
                   <span
-                    className={`grid h-9 w-9 place-items-center rounded-full transition-colors duration-500 ${
-                      active ? "bg-brand-2 text-on-brand" : isToday ? "border-2 border-ember bg-card" : "bg-sunken"
+                    className={`grid h-9 w-9 place-items-center rounded-[38%] transition-colors duration-500 ${
+                      active ? "bg-brand text-on-brand" : isToday ? "border-[2.5px] border-ink bg-card" : "bg-sunken"
                     } ${future ? "opacity-50" : ""}`}
                   >
                     {active ? <Icon name="check-line" size={18} /> : null}
@@ -200,7 +206,7 @@ export default function HomeScreen() {
             <div className="bar flex-1" role="progressbar" aria-valuemin={0} aria-valuemax={ROUTINES.length} aria-valuenow={routinesComplete} aria-label="Amalan harian selesai">
               <span style={{ width: `${(routinesComplete / ROUTINES.length) * 100}%` }} />
             </div>
-            <span className="tabular text-[0.8125rem] font-bold text-ink-2">
+            <span className="tabular text-[0.875rem] font-semibold text-ink-2">
               {routinesComplete}/{ROUTINES.length} amalan hari ini
             </span>
           </div>
@@ -208,7 +214,7 @@ export default function HomeScreen() {
 
         {/* ── The day's other routines ───────────────────────────────────── */}
         <section aria-labelledby="routines-title">
-          <h2 id="routines-title" className="eyebrow px-1 pb-2.5 pt-2">
+          <h2 id="routines-title" className="section-title px-1 pb-3 pt-3">
             Amalan lainnya
           </h2>
           <div className="grid grid-cols-2 gap-3" data-reveal-group>
@@ -220,7 +226,7 @@ export default function HomeScreen() {
 
         {/* ── Dua collections ────────────────────────────────────────────── */}
         <section aria-labelledby="collections-title">
-          <h2 id="collections-title" className="eyebrow px-1 pb-2.5 pt-2">
+          <h2 id="collections-title" className="section-title px-1 pb-3 pt-3">
             Koleksi doa
           </h2>
           <div className="grid grid-cols-2 gap-3" data-reveal-group>
@@ -231,13 +237,13 @@ export default function HomeScreen() {
         </section>
 
         {/* ── Tasbih shortcut ────────────────────────────────────────────── */}
-        <Link href="/tasbih" className="card pressable flex items-center gap-4 p-4" data-reveal="fade-up">
-          <ProgressRing value={tasbih.target > 0 ? tasbih.count / tasbih.target : 0} size={56} stroke={5}>
+        <Link href="/tasbih" className="card pressable mt-2 flex items-center gap-4 p-4" data-accent="teal" data-reveal="fade-up">
+          <ProgressRing value={tasbih.target > 0 ? tasbih.count / tasbih.target : 0} size={56} stroke={6}>
             <span className="tabular text-sm font-bold text-ink">{tasbih.count}</span>
           </ProgressRing>
           <span className="min-w-0 flex-1">
-            <span className="block text-base font-bold text-ink">Tasbih digital</span>
-            <span className="block text-[0.8125rem] text-ink-3">
+            <span className="block text-[1.0625rem] font-bold text-ink">Tasbih digital</span>
+            <span className="block text-[0.875rem] text-ink-3">
               {tasbih.count > 0
                 ? `Lanjutkan hitunganmu${tasbih.target > 0 ? ` · target ${tasbih.target}` : ""}`
                 : "Ketuk untuk berdzikir, kapan saja"}
@@ -247,16 +253,16 @@ export default function HomeScreen() {
         </Link>
 
         {/* ── Verse of the day ───────────────────────────────────────────── */}
-        <figure className="card-flat px-6 py-7 text-center" data-reveal="fade-up">
-          <blockquote className="font-display text-[1.25rem] leading-snug text-ink">“{verse.text}”</blockquote>
-          <figcaption className="eyebrow mt-3">{verse.source}</figcaption>
+        <figure className="card-night px-6 py-7" data-reveal="fade-up">
+          <blockquote className="font-reading text-[1.3125rem] font-medium leading-snug">“{verse.text}”</blockquote>
+          <figcaption className="mt-3 text-[0.875rem] font-semibold text-[#ffc857]">{verse.source}</figcaption>
         </figure>
 
-        <section aria-labelledby="about-title" className="px-2 pb-2 pt-2 text-center">
-          <h2 id="about-title" className="eyebrow">
+        <section aria-labelledby="about-title" className="px-1 pb-2 pt-3">
+          <h2 id="about-title" className="section-title">
             Tentang Dzkrr
           </h2>
-          <p className="mt-2 text-[0.8125rem] leading-relaxed text-ink-3">
+          <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-2">
             Dzkrr adalah aplikasi web gratis untuk membaca dzikir pagi, dzikir petang, dzikir setelah shalat, dan
             doa harian, lengkap dengan teks Arab, latin, dan terjemahan Indonesia. Tanpa akun: progresmu tersimpan
             di perangkat ini saja.{" "}
@@ -273,22 +279,22 @@ export default function HomeScreen() {
 function CategoryTile({ cat, done }: { cat: Category; done: number }) {
   const complete = done >= cat.count;
   return (
-    <Link href={`/dzikir/${cat.slug}`} className="card pressable flex flex-col p-4" data-reveal-item>
+    <Link href={`/dzikir/${cat.slug}`} className="tile pressable flex flex-col p-4" data-accent={cat.accent} data-reveal-item>
       <span className="flex items-start justify-between">
-        <span className="grid h-11 w-11 place-items-center rounded-2xl bg-brand-soft text-brand">
+        <span className="emblem h-12 w-12">
           <Icon name={cat.icon} size={26} />
         </span>
-        {complete ? <Icon name="check" size={24} className="text-brand-2" label="Selesai" /> : null}
+        {complete ? <Icon name="check" size={26} className="text-brand" label="Selesai" /> : null}
       </span>
-      <span className="font-display mt-3 block text-[1.125rem] font-semibold leading-tight text-ink">{cat.name}</span>
-      <span className="arabic-inline mt-0.5 block text-right text-[0.9375rem] text-ink-3" lang="ar">
+      <span className="font-display mt-3.5 block text-[1.1875rem] leading-tight text-ink">{cat.name}</span>
+      <span className="arabic-inline block text-right text-base text-brand" lang="ar">
         {cat.arabic}
       </span>
       <span className="mt-auto block pt-3">
-        <span className="bar block" style={{ height: "0.375rem" }}>
+        <span className="bar block">
           <span style={{ width: `${(done / cat.count) * 100}%` }} />
         </span>
-        <span className="tabular mt-2 block text-xs font-bold text-ink-3">
+        <span className="tabular mt-2 block text-[0.8125rem] font-semibold text-ink-2">
           {done > 0 ? `${done}/${cat.count} ${cat.unit}` : `${cat.count} ${cat.unit}`}
         </span>
       </span>

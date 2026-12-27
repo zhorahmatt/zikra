@@ -4,8 +4,8 @@
   "description": "Mudah baca dzikir dan doa dimana saja. Jadikan mengingat Allah bagian dari keseharianmu.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#faf9f6",
-  "theme_color": "#334f2b",
+  "background_color": "#fff6ec",
+  "theme_color": "#1e1666",
   "orientation": "portrait",
   "icons": [
     {

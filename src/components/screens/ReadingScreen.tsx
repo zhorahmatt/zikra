@@ -10,6 +10,7 @@ import { announceBadges } from "@/components/ui/BadgeToast";
 import DzikrCard from "@/components/reader/DzikrCard";
 import CounterDock from "@/components/reader/CounterDock";
 import CompletionOverlay from "@/components/reader/CompletionOverlay";
+import ShareActions from "@/components/ui/ShareActions";
 import { scrollPageTo, useLenis } from "@/components/motion/MotionProvider";
 import { usePageMotion } from "@/components/motion/usePageMotion";
 import { getCategory, getRepeatCount, type DzikrItem } from "@/lib/dzikr";
@@ -200,24 +201,23 @@ export default function ReadingScreen({ slug, items }: { slug: string; items: Dz
   const fawaidItem = fawaidIndex !== null ? items[fawaidIndex] : null;
 
   return (
-    <div ref={scope} style={{ "--arabic-scale": settings.arabicScale } as CSSProperties}>
+    <div ref={scope} data-accent={cat?.accent} style={{ "--arabic-scale": settings.arabicScale } as CSSProperties}>
       {/* ── Header ────────────────────────────────────────────────────── */}
       <header
         ref={headerRef}
-        className="sticky top-0 z-30 border-b border-line px-4 pb-3 pt-[calc(0.625rem+env(safe-area-inset-top,0px))]"
-        style={{ background: "color-mix(in srgb, var(--bg) 90%, transparent)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)" }}
+        className="reader-header sticky top-0 z-30 px-4 pb-3.5 pt-[calc(0.625rem+env(safe-area-inset-top,0px))]"
       >
         <div className="flex items-center gap-3">
-          <Link href="/" className="icon-btn" aria-label="Kembali ke beranda">
+          <Link href="/" className="icon-btn icon-btn-glass" aria-label="Kembali ke beranda">
             <Icon name="arrow-left" size={20} />
           </Link>
           <div className="min-w-0 flex-1 text-center">
-            <h1 className="truncate text-base font-bold leading-tight text-ink">{title}</h1>
-            <p className="tabular text-xs font-semibold text-ink-3">
+            <h1 className="font-display truncate text-[1.1875rem] leading-tight">{title}</h1>
+            <p className="tabular text-[0.8125rem] font-medium text-white/85">
               {allDone ? "Selesai — alhamdulillah" : `${doneTotal} dari ${items.length} selesai`}
             </p>
           </div>
-          <button type="button" className="icon-btn" onClick={() => setSettingsOpen(true)} aria-label="Pengaturan bacaan">
+          <button type="button" className="icon-btn icon-btn-glass" onClick={() => setSettingsOpen(true)} aria-label="Pengaturan bacaan">
             <Icon name="tuning" size={22} />
           </button>
         </div>
@@ -236,13 +236,13 @@ export default function ReadingScreen({ slug, items }: { slug: string; items: Dz
       </header>
 
       {/* ── Cards ─────────────────────────────────────────────────────── */}
-      <main className="flex flex-col gap-4 px-4 pb-[max(12rem,52dvh)] pt-5">
+      <main className="flex flex-col gap-4 px-4 pb-[max(12rem,52dvh)] pt-6">
         {cat ? (
           <div className="px-1 pb-1" data-reveal="fade">
-            <p className="arabic-inline text-right text-[1.5rem] text-ink-2" lang="ar">
+            <p className="arabic-inline text-right text-[1.75rem] text-brand" lang="ar">
               {cat.arabic}
             </p>
-            <p className="mt-1 text-[0.8125rem] leading-relaxed text-ink-3">
+            <p className="mt-1 text-[0.875rem] leading-relaxed text-ink-2">
               {cat.name} berisi {items.length} {cat.unit} dengan teks Arab, latin, dan terjemahan Indonesia. {cat.blurb}{" "}
               {cat.kind === "routine" ? "Tandanya kembali kosong setiap hari." : "Progresmu tersimpan sampai kamu mengulanginya."}
             </p>
@@ -266,10 +266,12 @@ export default function ReadingScreen({ slug, items }: { slug: string; items: Dz
         ))}
 
         {allDone ? (
-          <section className="card-flat px-6 py-8 text-center">
-            <Icon name="check" size={40} className="mx-auto text-brand-2" />
-            <h2 className="font-display mt-3 text-[1.5rem] font-semibold text-ink">Alhamdulillah</h2>
-            <p className="mx-auto mt-1.5 max-w-[17rem] text-sm leading-relaxed text-ink-2">
+          <section className="card px-6 py-8 text-center">
+            <span className="emblem mx-auto h-16 w-16">
+              <Icon name="check-line" size={34} />
+            </span>
+            <h2 className="font-display mt-4 text-[1.625rem] text-ink">Alhamdulillah</h2>
+            <p className="mx-auto mt-1.5 max-w-[17rem] text-[0.9375rem] leading-relaxed text-ink-2">
               Kamu telah menuntaskan {title}
               {cat?.kind === "routine" ? " hari ini" : ""}.
             </p>
@@ -281,6 +283,9 @@ export default function ReadingScreen({ slug, items }: { slug: string; items: Dz
                 <Icon name="restart" size={20} />
                 Baca lagi dari awal
               </button>
+            </div>
+            <div className="mt-5 border-t border-line pt-5">
+              <ShareActions title={title} path={`/dzikir/${slug}`} />
             </div>
           </section>
         ) : null}
@@ -307,11 +312,9 @@ export default function ReadingScreen({ slug, items }: { slug: string; items: Dz
       <BottomSheet open={fawaidOpen} onClose={() => setFawaidOpen(false)} title="Keutamaan">
         {fawaidItem ? (
           <>
-            <p className="text-sm font-bold text-ink">{fawaidItem.title}</p>
-            <p className="translation-text mt-3 rounded-2xl bg-brand-soft p-4" style={{ color: "var(--brand)" }}>
-              {fawaidItem.fawaid}
-            </p>
-            <p className="mt-3 text-xs text-ink-3">Sumber: {fawaidItem.source}</p>
+            <p className="text-base font-bold text-brand">{fawaidItem.title}</p>
+            <p className="translation-text mt-2">{fawaidItem.fawaid}</p>
+            <p className="mt-4 text-[0.8125rem] text-ink-3">Sumber: {fawaidItem.source}</p>
           </>
         ) : null}
       </BottomSheet>
@@ -327,7 +330,7 @@ export default function ReadingScreen({ slug, items }: { slug: string; items: Dz
       >
         <div className="flex flex-col gap-6">
           <div>
-            <label htmlFor="arabic-size" className="flex items-center justify-between text-sm font-bold text-ink">
+            <label htmlFor="arabic-size" className="flex items-center justify-between text-[0.9375rem] font-semibold text-ink">
               Ukuran teks Arab
               <span className="tabular text-ink-3">{Math.round(settings.arabicScale * 100)}%</span>
             </label>
@@ -402,7 +405,7 @@ export default function ReadingScreen({ slug, items }: { slug: string; items: Dz
         <button
           type="button"
           onClick={() => setAutoScroll(false)}
-          className="chip chip-ember fixed left-1/2 top-[calc(6.5rem+env(safe-area-inset-top,0px))] z-30 min-h-9 -translate-x-1/2 px-4 shadow-lg"
+          className="chip fixed left-1/2 top-[calc(7rem+env(safe-area-inset-top,0px))] z-30 min-h-10 -translate-x-1/2 bg-ink px-4 text-bg"
         >
           <Icon name="pause" size={14} />
           Gulir otomatis aktif · ketuk untuk berhenti
@@ -412,6 +415,8 @@ export default function ReadingScreen({ slug, items }: { slug: string; items: Dz
       {completion ? (
         <CompletionOverlay
           title={title}
+          sharePath={`/dzikir/${slug}`}
+          accent={cat?.accent}
           itemCount={items.length}
           streak={completion.streak}
           badges={completion.badges}
@@ -426,8 +431,8 @@ function SettingRow({ label, hint, children }: { label: string; hint?: string; c
   return (
     <div className="flex items-center justify-between gap-4">
       <div className="min-w-0">
-        <p className="text-sm font-bold text-ink">{label}</p>
-        {hint ? <p className="text-xs text-ink-3">{hint}</p> : null}
+        <p className="text-[0.9375rem] font-semibold text-ink">{label}</p>
+        {hint ? <p className="text-[0.8125rem] text-ink-3">{hint}</p> : null}
       </div>
       {children}
     </div>

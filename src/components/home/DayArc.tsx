@@ -96,27 +96,26 @@ export default function DayArc({ body, t }: { body: "sun" | "moon"; t: number | 
       role="img"
       aria-label={sun ? "Posisi matahari saat ini" : "Posisi bulan saat ini"}
     >
-      <path d={PATH} fill="none" stroke="rgba(255,255,255,0.34)" strokeWidth="1.5" strokeDasharray="1.5 7" strokeLinecap="round" />
+      <path d={PATH} fill="none" stroke="rgba(255,255,255,0.42)" strokeWidth="2" strokeDasharray="1.5 8" strokeLinecap="round" />
       <path
         ref={trailRef}
         d={PATH}
         fill="none"
-        stroke={sun ? "#ffd9a3" : "#cfd5ff"}
-        strokeWidth="2"
+        stroke={sun ? "#ffc857" : "#d6d0ff"}
+        strokeWidth="3"
         strokeLinecap="round"
         pathLength={1}
         strokeDasharray="1"
         style={{ strokeDashoffset: 1 }}
       />
       <g ref={bodyRef}>
-        <circle r="22" fill={sun ? "#ffcf8a" : "#cfd5ff"} opacity="0.2" />
-        <circle r="13" fill={sun ? "#ffcf8a" : "#cfd5ff"} opacity="0.3" />
-        <circle r="7.5" fill={sun ? "#ffe2b5" : "#f1f3ff"} />
+        <circle r="20" fill={sun ? "#ffc857" : "#d6d0ff"} opacity="0.28" />
+        <circle r="11" fill={sun ? "#ffd75e" : "#f4f1ff"} stroke="#fff" strokeWidth="2.5" />
       </g>
-      <text x={P0.x} y={H - 0.5} fontSize="9.5" fontWeight="700" fill="rgba(255,255,255,0.72)" style={{ fontVariantNumeric: "tabular-nums" }}>
+      <text x={P0.x} y={H - 0.5} fontSize="10.5" fontWeight="600" fill="rgba(255,255,255,0.85)" style={{ fontVariantNumeric: "tabular-nums" }}>
         {labels[0]}
       </text>
-      <text x={P2.x} y={H - 0.5} fontSize="9.5" fontWeight="700" textAnchor="end" fill="rgba(255,255,255,0.72)" style={{ fontVariantNumeric: "tabular-nums" }}>
+      <text x={P2.x} y={H - 0.5} fontSize="10.5" fontWeight="600" textAnchor="end" fill="rgba(255,255,255,0.85)" style={{ fontVariantNumeric: "tabular-nums" }}>
         {labels[1]}
       </text>
     </svg>

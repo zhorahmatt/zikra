@@ -58,7 +58,7 @@ export default function TasbihScreen() {
     if (result.roundDone) celebrateItem(padRef.current);
 
     if (prefersReducedMotion()) return;
-    gsap.fromTo(padRef.current, { scale: 0.965 }, { scale: 1, duration: 0.6, ease: "power3.out", overwrite: true });
+    gsap.fromTo(padRef.current, { y: 6 }, { y: 0, duration: 0.35, ease: "power3.out", overwrite: true });
     gsap.fromTo(numberRef.current, { yPercent: 22, opacity: 0.25 }, { yPercent: 0, opacity: 1, duration: 0.42, ease: "power3.out", overwrite: true });
     gsap.fromTo(rippleRef.current, { scale: 1, opacity: 0.6 }, { scale: 1.22, opacity: 0, duration: 0.8, ease: "power2.out", overwrite: true });
   };
@@ -69,17 +69,17 @@ export default function TasbihScreen() {
   };
 
   return (
-    <main ref={scope} style={{ paddingBottom: "var(--tabbar-space)" }}>
+    <main ref={scope} data-accent="teal" style={{ paddingBottom: "var(--tabbar-space)" }}>
       <ScreenHeader
         eyebrow="Tasbih digital"
         title="Hitung dzikirmu"
         action={
           <div className="flex gap-2 pb-1">
             <button type="button" className="icon-btn disabled:opacity-35" onClick={tasbihUndo} disabled={tasbih.count === 0} aria-label="Kurangi satu hitungan">
-              <Icon name="arrow-left" size={20} />
+              <Icon name="minus" size={20} />
             </button>
             <button type="button" className="icon-btn disabled:opacity-35" onClick={reset} disabled={tasbih.count === 0} aria-label="Ulangi hitungan dari nol">
-              <Icon name="restart" size={22} />
+              <Icon name="restart" size={20} />
             </button>
           </div>
         }
@@ -93,8 +93,8 @@ export default function TasbihScreen() {
             type="button"
             aria-pressed={p.id === preset.id}
             onClick={() => setTasbih({ presetId: p.id, count: 0 })}
-            className={`chip min-h-10 px-4 text-[0.8125rem] transition-colors duration-300 ${
-              p.id === preset.id ? "bg-brand text-on-brand" : "border border-line bg-card text-ink-2"
+            className={`chip min-h-10 px-4 text-[0.875rem] transition-colors duration-300 ${
+              p.id === preset.id ? "bg-brand text-on-brand" : "bg-sunken text-ink-2"
             }`}
           >
             {p.latin}
@@ -106,7 +106,7 @@ export default function TasbihScreen() {
         <p className="arabic-inline text-[2.375rem] leading-[1.7] text-ink" lang="ar">
           {preset.arabic}
         </p>
-        <p className="text-sm text-ink-3">{preset.meaning}</p>
+        <p className="font-reading text-base text-ink-2">{preset.meaning}</p>
       </div>
 
       {/* The pad: the whole circle is the button */}
@@ -134,16 +134,15 @@ export default function TasbihScreen() {
             ref={padRef}
             type="button"
             onClick={tap}
-            className="count-btn absolute inset-[12.5%]"
-            style={{ boxShadow: "var(--shadow-float)" }}
+            className="count-btn count-pad absolute inset-[12.5%]"
             aria-label={`Hitung ${preset.latin}. Sekarang ${tasbih.count}${tasbih.target ? ` dari ${tasbih.target}` : ""}`}
           >
             <span ref={rippleRef} className="count-ripple" aria-hidden="true" />
             <span className="flex flex-col items-center">
-              <span ref={numberRef} className="font-display tabular block text-[5rem] font-medium leading-none">
+              <span ref={numberRef} className="font-display tabular block text-[5rem] leading-none">
                 {tasbih.count}
               </span>
-              <span className="mt-2 text-sm font-bold opacity-80">
+              <span className="mt-1 text-[0.9375rem] font-semibold opacity-90">
                 {tasbih.target ? `dari ${tasbih.target}` : "ketuk untuk menghitung"}
               </span>
             </span>
@@ -158,13 +157,13 @@ export default function TasbihScreen() {
         <Segmented value={tasbih.target} options={TARGETS} onChange={(target) => setTasbih({ target, count: 0 })} label="Target hitungan" />
 
         <div className="grid grid-cols-2 gap-3">
-          <div className="card px-4 py-4">
-            <p className="font-display tabular text-[1.75rem] font-semibold leading-none text-ink">{tasbih.rounds}</p>
-            <p className="mt-1.5 text-xs font-bold text-ink-3">putaran selesai</p>
+          <div className="tile px-4 py-4">
+            <p className="font-display tabular text-[1.75rem] leading-none text-brand">{tasbih.rounds}</p>
+            <p className="mt-1.5 text-[0.875rem] font-semibold text-ink-2">putaran selesai</p>
           </div>
-          <div className="card px-4 py-4">
-            <p className="font-display tabular text-[1.75rem] font-semibold leading-none text-ink">{todayTaps}</p>
-            <p className="mt-1.5 text-xs font-bold text-ink-3">hitungan hari ini</p>
+          <div className="tile px-4 py-4" data-accent="dawn">
+            <p className="font-display tabular text-[1.75rem] leading-none text-brand">{todayTaps}</p>
+            <p className="mt-1.5 text-[0.875rem] font-semibold text-ink-2">hitungan hari ini</p>
           </div>
         </div>
       </div>

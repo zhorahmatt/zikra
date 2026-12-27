@@ -87,13 +87,13 @@ export default function BottomSheet({
         tabIndex={-1}
         style={{ outline: "none" }}
       >
-        <div className="mx-auto mt-3 h-1.5 w-11 shrink-0 rounded-full bg-line" aria-hidden="true" />
+        <div className="mx-auto mt-3 h-1.5 w-11 shrink-0 rounded-full bg-edge" aria-hidden="true" />
         <div className="flex items-center justify-between gap-3 px-6 pb-4 pt-4">
-          <h2 id={titleId} className="font-display text-[1.375rem] font-semibold leading-tight text-ink">
+          <h2 id={titleId} className="font-display text-[1.375rem] leading-tight text-ink">
             {title}
           </h2>
           <button type="button" onClick={onClose} aria-label="Tutup" className="-mr-2 grid h-11 w-11 place-items-center text-ink-3">
-            <Icon name="close" size={28} />
+            <Icon name="close" size={22} />
           </button>
         </div>
         <div className="sheet-body" data-lenis-prevent>

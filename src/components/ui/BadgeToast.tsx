@@ -62,7 +62,7 @@ export default function BadgeToastHost() {
           <Icon name={badge.icon} size={26} />
         </span>
         <span className="min-w-0">
-          <span className="eyebrow block" style={{ color: "var(--ember)" }}>
+          <span className="block text-[0.8125rem] font-bold text-ember">
             Lencana baru
           </span>
           <span className="block truncate text-[0.9375rem] font-bold text-ink">{badge.name}</span>
