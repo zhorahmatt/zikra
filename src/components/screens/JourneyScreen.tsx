@@ -52,38 +52,42 @@ export default function JourneyScreen() {
 
       <div className="flex flex-col gap-4 px-4">
         {/* Streak */}
-        <section className="card overflow-hidden" data-reveal="fade-up" data-reveal-delay="0.12" aria-labelledby="streak-title">
-          <div className="flex items-center gap-5 p-5">
-            <span className="grid h-[4.5rem] w-[4.5rem] shrink-0 place-items-center rounded-[34%] bg-ember-soft text-ember">
-              <Icon name="fire" size={42} />
-            </span>
+        <section
+          className="card-fill overflow-hidden"
+          data-accent="dawn"
+          data-reveal="fade-up"
+          data-reveal-delay="0.12"
+          aria-labelledby="streak-title"
+        >
+          <div className="flex items-center gap-4 p-5">
+            <Icon name="fire" size={64} className="text-[#ffc857]" />
             <div>
-              <p className="font-display tabular text-[3.25rem] font-medium leading-none text-ink">{streak}</p>
-              <h2 id="streak-title" className="mt-1 text-sm font-bold text-ink-2">
+              <p className="font-display tabular text-[3.75rem] leading-[0.9]">{streak}</p>
+              <h2 id="streak-title" className="mt-1.5 text-base font-semibold">
                 hari berturut-turut
               </h2>
             </div>
             <div className="ml-auto text-right">
-              <p className="eyebrow">Terbaik</p>
-              <p className="font-display tabular mt-0.5 text-[1.5rem] font-semibold leading-none text-ink">{best}</p>
+              <p className="text-[0.875rem] font-medium text-white/85">Terbaik</p>
+              <p className="font-display tabular text-[1.75rem] leading-none">{best}</p>
             </div>
           </div>
-          <div className="border-t border-line bg-sunken px-5 py-3.5 text-[0.8125rem] leading-relaxed text-ink-2">
+          <p className="bg-black/15 px-5 py-3.5 text-[0.9375rem] leading-snug">
             {nextMilestone
               ? `${nextMilestone - streak} hari lagi menuju ${nextMilestone} hari istiqamah.`
               : "Masya Allah — kamu sudah melewati 30 hari istiqamah."}{" "}
-            <span className="text-ink-3">Satu dzikir atau 33 tasbih sudah menjaga harimu.</span>
-          </div>
+            <span className="text-white/85">Satu dzikir atau 33 tasbih sudah menjaga harimu.</span>
+          </p>
         </section>
 
         {/* Calendar */}
         <section className="card p-5" data-reveal="fade-up" aria-labelledby="calendar-title">
-          <h2 id="calendar-title" className="eyebrow">
+          <h2 id="calendar-title" className="section-title">
             5 pekan terakhir
           </h2>
           <div className="mt-4 grid grid-cols-7 gap-2" aria-hidden="true">
             {WEEKDAY_LETTERS.map((l, i) => (
-              <span key={i} className="text-center text-[0.6875rem] font-bold text-ink-3">
+              <span key={i} className="text-center text-xs font-medium text-ink-3">
                 {l}
               </span>
             ))}
@@ -102,7 +106,7 @@ export default function JourneyScreen() {
                 })
               : Array.from({ length: WEEKS * 7 }, (_, i) => <span key={i} className="heat" />)}
           </div>
-          <p className="mt-4 flex items-center justify-end gap-1.5 text-[0.6875rem] font-bold text-ink-3" aria-hidden="true">
+          <p className="mt-4 flex items-center justify-end gap-1.5 text-xs font-medium text-ink-3" aria-hidden="true">
             Sedikit
             <span className="heat w-3.5" data-level="0" />
             <span className="heat w-3.5" data-level="1" />
@@ -118,16 +122,16 @@ export default function JourneyScreen() {
         {/* Totals */}
         <section className="grid grid-cols-3 gap-3" data-reveal-group aria-label="Ringkasan">
           {[
-            { value: state.totals.items, label: "bacaan", icon: "book" as const },
-            { value: state.totals.taps, label: "tasbih", icon: "tasbih" as const },
-            { value: state.totals.sessions, label: "sesi tuntas", icon: "check" as const },
+            { value: state.totals.items, label: "bacaan", icon: "book" as const, accent: "sky" },
+            { value: state.totals.taps, label: "tasbih", icon: "tasbih" as const, accent: "teal" },
+            { value: state.totals.sessions, label: "sesi tuntas", icon: "check" as const, accent: "rose" },
           ].map((stat) => (
-            <div key={stat.label} className="card px-3 py-4 text-center" data-reveal-item>
-              <Icon name={stat.icon} size={24} className="mx-auto text-brand-2" />
-              <p className="font-display tabular mt-2 text-[1.5rem] font-semibold leading-none text-ink">
+            <div key={stat.label} className="tile px-3 py-4" data-accent={stat.accent} data-reveal-item>
+              <Icon name={stat.icon} size={24} className="text-brand" />
+              <p className="font-display tabular mt-2 text-[1.625rem] leading-none text-ink">
                 {stat.value.toLocaleString("id-ID")}
               </p>
-              <p className="mt-1.5 text-[0.6875rem] font-bold text-ink-3">{stat.label}</p>
+              <p className="mt-1 text-[0.8125rem] font-semibold text-ink-2">{stat.label}</p>
             </div>
           ))}
         </section>
@@ -136,28 +140,28 @@ export default function JourneyScreen() {
         <section className="card p-5" data-reveal="fade-up" aria-labelledby="level-title">
           <div className="flex items-baseline justify-between gap-3">
             <div>
-              <p className="eyebrow">Tingkat</p>
-              <h2 id="level-title" className="font-display mt-1 text-[1.5rem] font-semibold leading-none text-ink">
+              <p className="text-[0.8125rem] font-bold text-brand">Tingkat</p>
+              <h2 id="level-title" className="font-display mt-0.5 text-[1.625rem] leading-none text-ink">
                 {level.current.name}
               </h2>
             </div>
-            {level.next ? <p className="text-xs font-bold text-ink-3">Berikutnya: {level.next.name}</p> : null}
+            {level.next ? <p className="text-[0.8125rem] font-medium text-ink-3">Berikutnya: {level.next.name}</p> : null}
           </div>
           <div className="bar mt-4" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(level.progress * 100)} aria-label="Progres tingkat">
             <span style={{ width: `${Math.max(3, level.progress * 100)}%` }} />
           </div>
-          <p className="mt-3 text-[0.8125rem] leading-relaxed text-ink-3">
+          <p className="mt-3 text-[0.875rem] leading-relaxed text-ink-2">
             {level.next ? `${level.remaining} bacaan lagi. ` : ""}Angka hanyalah pengingat — yang utama tetap niat karena Allah.
           </p>
         </section>
 
         {/* Badges */}
         <section aria-labelledby="badges-title">
-          <div className="flex items-baseline justify-between px-1 pb-3 pt-2">
-            <h2 id="badges-title" className="eyebrow">
+          <div className="flex items-baseline justify-between px-1 pb-4 pt-3">
+            <h2 id="badges-title" className="section-title">
               Lencana
             </h2>
-            <p className="tabular text-xs font-bold text-ink-3">
+            <p className="tabular text-[0.875rem] font-semibold text-ink-3">
               {earned} dari {BADGES.length}
             </p>
           </div>
@@ -166,11 +170,11 @@ export default function JourneyScreen() {
               const unlocked = !!state.badges[def.id];
               return (
                 <li key={def.id} data-reveal-item>
-                  <button type="button" onClick={() => showBadge(def)} className="pressable flex w-full flex-col items-center gap-2 text-center">
+                  <button type="button" onClick={() => showBadge(def)} className="flex w-full flex-col items-center gap-3 text-center">
                     <span className="badge-medal w-[4.75rem]" data-tone={def.tone} data-locked={!unlocked}>
                       <Icon name={unlocked ? def.icon : "lock"} size={unlocked ? 38 : 30} />
                     </span>
-                    <span className={`text-xs font-bold leading-tight ${unlocked ? "text-ink" : "text-ink-3"}`}>{def.name}</span>
+                    <span className={`text-[0.8125rem] leading-tight ${unlocked ? "font-bold text-ink" : "font-medium text-ink-3"}`}>{def.name}</span>
                     <span className="sr-only-live">{unlocked ? "sudah diraih" : "belum diraih"}</span>
                   </button>
                 </li>

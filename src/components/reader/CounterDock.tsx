@@ -44,7 +44,7 @@ export default function CounterDock({
   const press = () => {
     onCount();
     if (prefersReducedMotion()) return;
-    gsap.fromTo(buttonRef.current, { scale: 0.93 }, { scale: 1, duration: 0.55, ease: "power3.out", overwrite: true });
+    gsap.fromTo(buttonRef.current, { y: 3 }, { y: 0, duration: 0.3, ease: "power3.out", overwrite: true });
     gsap.fromTo(
       rippleRef.current,
       { scale: 1, opacity: 0.75 },
@@ -65,17 +65,17 @@ export default function CounterDock({
     <div className="dock-wrap">
       <div className="dock">
         <div className="min-w-0 pl-1.5">
-          <p className="tabular text-[0.6875rem] font-bold uppercase tracking-wider text-ink-3">
+          <p className="tabular text-[0.8125rem] font-bold text-brand">
             {index + 1} dari {total}
           </p>
-          <p className="truncate text-sm font-bold leading-tight text-ink">{title}</p>
-          <p className="truncate text-xs text-ink-3">{hint}</p>
+          <p className="truncate text-[0.9375rem] font-bold leading-tight text-ink">{title}</p>
+          <p className="truncate text-[0.8125rem] text-ink-3">{hint}</p>
         </div>
 
         <ProgressRing
           value={done ? 1 : repeats ? count / target : 0}
           size={84}
-          stroke={5}
+          stroke={6}
           fillClassName="ring-fill"
         >
           <button
@@ -83,7 +83,7 @@ export default function CounterDock({
             type="button"
             onClick={press}
             data-done={done}
-            className="count-btn h-[66px] w-[66px]"
+            className="count-btn mb-1 h-[60px] w-[60px]"
             aria-label={
               done
                 ? "Lanjut ke dzikir berikutnya"
@@ -97,7 +97,7 @@ export default function CounterDock({
               {done ? (
                 <Icon name={allDone ? "check-line" : "arrow-right"} size={28} />
               ) : repeats ? (
-                <span className="font-display tabular text-[1.75rem] font-semibold leading-none">{count}</span>
+                <span className="font-display tabular text-[1.75rem] leading-none">{count}</span>
               ) : (
                 <Icon name="check-line" size={30} />
               )}
