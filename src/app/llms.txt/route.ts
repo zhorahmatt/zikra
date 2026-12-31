@@ -20,6 +20,7 @@ export function GET() {
     ...CATEGORIES.map((c) => `- [${c.name}](${absoluteUrl(`/dzikir/${c.slug}`)}): ${c.count} ${c.unit}. ${c.blurb}`),
     "",
     "## Alat",
+    `- [Jadwal Sholat](${absoluteUrl("/jadwal-sholat")}): waktu imsak, Subuh, terbit, Dzuhur, Ashar, Maghrib, dan Isya menurut lokasi, dengan kriteria Kemenag RI. Dihitung di perangkat.`,
     `- [Tasbih Digital](${absoluteUrl("/tasbih")}): penghitung dzikir dengan target 33, 99, 100, atau bebas.`,
     "",
     "## Tentang",

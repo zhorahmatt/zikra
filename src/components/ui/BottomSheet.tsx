@@ -30,6 +30,12 @@ export default function BottomSheet({
   const scrimRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const getLenis = useLenis();
+  // Kept in a ref so a new callback from the parent does not re-run the focus
+  // effect below and pull focus out of a field inside the sheet.
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useGSAP(
     () => {
@@ -62,7 +68,7 @@ export default function BottomSheet({
     sheetRef.current?.focus({ preventScroll: true });
 
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") onCloseRef.current();
     };
     window.addEventListener("keydown", onKey);
     return () => {
@@ -71,7 +77,7 @@ export default function BottomSheet({
       scroller?.start();
       opener?.focus?.({ preventScroll: true });
     };
-  }, [open, onClose, getLenis]);
+  }, [open, getLenis]);
 
   if (!mounted || typeof document === "undefined") return null;
 

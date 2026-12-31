@@ -12,6 +12,7 @@ import { useSyncExternalStore } from "react";
 import { CATEGORIES, getCategory } from "@/lib/dzikr";
 import { addDays, dateKey, type DateKey } from "@/lib/time";
 import type { BadgeId } from "@/lib/badges";
+import type { PrayerLocation } from "@/lib/prayer";
 
 const STORAGE_KEY = "zikra_state_v2";
 const LEGACY_PROGRESS_PREFIX = "zikra_progress_";
@@ -59,6 +60,8 @@ export interface AppState {
   totals: { items: number; taps: number; sessions: number; bestStreak: number };
   badges: Partial<Record<BadgeId, string>>;
   tasbih: TasbihState;
+  /** Where prayer times are worked out for; null until the user picks a place. */
+  prayerLocation: PrayerLocation | null;
 }
 
 export const DEFAULT_STATE: AppState = {
@@ -76,6 +79,7 @@ export const DEFAULT_STATE: AppState = {
   totals: { items: 0, taps: 0, sessions: 0, bestStreak: 0 },
   badges: {},
   tasbih: { presetId: "subhanallah", target: 33, count: 0, rounds: 0 },
+  prayerLocation: null,
 };
 
 /* ── Persistence ─────────────────────────────────────────────────────────── */
@@ -345,7 +349,11 @@ export function updateSettings(patch: Partial<Settings>): void {
   setState({ ...s, settings: { ...s.settings, ...patch } });
 }
 
-/** Wipes progress, streaks and badges. Reader settings are kept. */
+export function setPrayerLocation(prayerLocation: PrayerLocation | null): void {
+  setState({ ...getState(), prayerLocation });
+}
+
+/** Wipes progress, streaks and badges. Reader settings and the prayer-time location are kept. */
 export function resetAllData(): void {
   const s = getState();
   for (const cat of CATEGORIES) {
@@ -355,5 +363,5 @@ export function resetAllData(): void {
       /* ignore */
     }
   }
-  setState({ ...DEFAULT_STATE, settings: s.settings });
+  setState({ ...DEFAULT_STATE, settings: s.settings, prayerLocation: s.prayerLocation });
 }

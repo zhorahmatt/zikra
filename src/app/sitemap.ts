@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),
+    { url: absoluteUrl("/jadwal-sholat"), changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/tasbih"), changeFrequency: "monthly", priority: 0.7 },
     { url: absoluteUrl("/credits"), changeFrequency: "yearly", priority: 0.3 },
   ];

@@ -63,6 +63,13 @@ const ICONS = {
   minus: "minus-bold",
   link: "link-bold",
   whatsapp: "whatsapp-logo-fill",
+  pin: "map-pin-fill",
+  locate: "navigation-arrow-fill",
+  search: "magnifying-glass-bold",
+  imsak: "hourglass-medium-fill",
+  subuh: "cloud-moon-fill",
+  ashar: "cloud-sun-fill",
+  maghrib: "sun-horizon-fill",
 };
 
 const missing = [];

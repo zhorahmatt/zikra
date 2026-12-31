@@ -41,14 +41,24 @@ function lengthFraction(t: number): number {
   return total ? upTo / total : 0;
 }
 
-export default function DayArc({ body, t }: { body: "sun" | "moon"; t: number | null }) {
+export default function DayArc({
+  body,
+  t,
+  ends,
+}: {
+  body: "sun" | "moon";
+  t: number | null;
+  /** Labels for the two horizons, when the real rise and set times are known. */
+  ends?: [string, string];
+}) {
   const bodyRef = useRef<SVGGElement>(null);
   const trailRef = useRef<SVGPathElement>(null);
   const rootRef = useRef<SVGSVGElement>(null);
   const last = useRef(0);
   const known = t !== null;
   const target = t ?? 0;
-  const labels = useMemo(() => (body === "sun" ? ["04.00", "18.00"] : ["18.00", "04.00"]), [body]);
+  const clock = useMemo(() => (body === "sun" ? ["04.00", "18.00"] : ["18.00", "04.00"]), [body]);
+  const labels = ends ?? clock;
 
   useGSAP(
     () => {

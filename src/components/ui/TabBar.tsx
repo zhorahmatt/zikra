@@ -6,12 +6,13 @@ import Icon, { type IconName } from "@/components/ui/Icon";
 
 const TABS: { href: string; label: string; icon: IconName }[] = [
   { href: "/", label: "Beranda", icon: "home" },
+  { href: "/jadwal-sholat", label: "Jadwal", icon: "salah" },
   { href: "/tasbih", label: "Tasbih", icon: "tasbih" },
   { href: "/perjalanan", label: "Perjalanan", icon: "journey" },
   { href: "/pengaturan", label: "Pengaturan", icon: "settings" },
 ];
 
-/** Floating pill navigation. Only shown on the four top-level screens. */
+/** Floating pill navigation. Only shown on the five top-level screens. */
 export default function TabBar() {
   const pathname = usePathname();
   const active = TABS.findIndex((t) => t.href === pathname);

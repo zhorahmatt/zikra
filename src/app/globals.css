@@ -673,6 +673,85 @@ button {
   background: linear-gradient(180deg, rgba(13, 10, 51, 0.34) 0%, rgba(13, 10, 51, 0) 34%, rgba(13, 10, 51, 0.16) 100%);
 }
 
+/* ---------- Jadwal sholat ----------
+   The sky follows the prayer times, not the clock. Every stop is dark
+   enough for white text. */
+.prayer-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0 0 2rem 2rem;
+  color: #fff;
+  background: linear-gradient(180deg, #0d0a33 0%, #241a73 48%, #4b3bc9 100%);
+}
+.prayer-hero[data-sky="dawn"] {
+  background: linear-gradient(180deg, #1a1666 0%, #4b3bc9 40%, #97397a 76%, #b8472e 100%);
+}
+.prayer-hero[data-sky="day"] {
+  background: linear-gradient(180deg, #0e3f9c 0%, #165fc9 62%, #2573c4 100%);
+}
+.prayer-hero[data-sky="afternoon"] {
+  background: linear-gradient(180deg, #7d2a10 0%, #c23c0a 62%, #b8570a 100%);
+}
+.prayer-hero[data-sky="dusk"] {
+  background: linear-gradient(180deg, #241a73 0%, #7a2b8f 54%, #b23a6e 100%);
+}
+.prayer-hero :focus-visible {
+  outline-color: #fff;
+}
+.day-pick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  min-height: 3.75rem;
+  border-radius: 1rem;
+  color: var(--ink-2);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.day-pick[aria-pressed="true"] {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.prayer-row {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--line);
+}
+.prayer-row:first-child {
+  border-top: 0;
+}
+.prayer-row[data-state="next"] {
+  background: var(--brand-soft);
+}
+.field {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 3.25rem;
+  padding: 0 1rem;
+  border-radius: 1.125rem;
+  background: var(--sunken);
+  border: 1.5px solid transparent;
+  color: var(--ink-3);
+}
+.field:focus-within {
+  border-color: var(--brand);
+}
+.field input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1rem;
+  outline: none;
+}
+.field input::placeholder {
+  color: var(--ink-3);
+}
+
 /* ---------- Tab bar ---------- */
 .tabbar-wrap {
   position: fixed;
@@ -687,8 +766,8 @@ button {
   pointer-events: auto;
   position: relative;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  max-width: 26rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  max-width: 27rem;
   margin-inline: auto;
   padding: 0.375rem;
   border-radius: 1.6rem;
@@ -704,7 +783,7 @@ button {
   top: 0.375rem;
   bottom: 0.375rem;
   left: 0.375rem;
-  width: calc((100% - 0.75rem) / 4);
+  width: calc((100% - 0.75rem) / 5);
   border-radius: 1.25rem;
   background: var(--brand-soft);
   transition: transform 0.6s var(--ease-out-expo);
@@ -718,10 +797,17 @@ button {
   gap: 0.15rem;
   min-height: 3.4rem;
   border-radius: 1.25rem;
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
+  letter-spacing: -0.01em;
   font-weight: 600;
   color: var(--ink-3);
   transition: color 0.3s ease;
+}
+@media (max-width: 359px) {
+  .tab {
+    font-size: 0.625rem;
+    letter-spacing: -0.045em;
+  }
 }
 .tab[aria-current="page"] {
   color: var(--brand);
@@ -1245,6 +1331,9 @@ input[type="range"].slider::-moz-range-thumb {
 }
 [data-style="classic"] .style-option {
   border-width: 1.5px;
+}
+[data-style="classic"] .prayer-hero {
+  background: linear-gradient(180deg, #1b2e16 0%, var(--fill) 100%);
 }
 /* The photograph comes back, with a wash for the time of day. */
 [data-style="classic"] .hero {
