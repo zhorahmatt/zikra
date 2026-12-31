@@ -101,6 +101,18 @@ export default function CreditsPage() {
         </section>
 
         <section className="card p-5">
+          <p className="text-[1.0625rem] font-bold text-ink">Jadwal sholat</p>
+          <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-2">
+            Perhitungan posisi matahari oleh Adhan JS dari Batoul Apps (lisensi MIT), dengan kriteria Kemenag RI. Koordinat kota dari
+            GeoNames (CC BY 4.0).
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <ExternalLink href="https://github.com/batoulapps/adhan-js">adhan-js</ExternalLink>
+            <ExternalLink href="https://www.geonames.org">geonames.org</ExternalLink>
+          </div>
+        </section>
+
+        <section className="card p-5">
           <p className="text-[1.0625rem] font-bold text-ink">Ikon &amp; huruf</p>
           <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-2">
             Ikon Phosphor (lisensi MIT) melalui Iconify. Huruf Rubik, Literata, Fraunces, Plus Jakarta Sans, dan Amiri (SIL Open Font License).

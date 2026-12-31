@@ -8,6 +8,7 @@ import ProgressRing from "@/components/ui/ProgressRing";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import SplitText from "@/components/motion/SplitText";
 import DayArc from "@/components/home/DayArc";
+import PrayerCard from "@/components/prayer/PrayerCard";
 import { usePageMotion } from "@/components/motion/usePageMotion";
 import { CATEGORIES, type Category } from "@/lib/dzikr";
 import { useNow } from "@/lib/clock";
@@ -163,6 +164,9 @@ export default function HomeScreen() {
             <Icon name="arrow-right" size={20} className="btn-arrow" />
           </Link>
         </section>
+
+        {/* ── Next prayer ───────────────────────────────────────────────── */}
+        <PrayerCard />
 
         {/* ── This week + streak ─────────────────────────────────────────── */}
         <section className="card p-5" data-reveal="fade-up" aria-labelledby="week-title">
